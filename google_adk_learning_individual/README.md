@@ -42,31 +42,23 @@ Or use `uv run` in the commands below without activating the environment.
 
 ## Configure credentials
 
-Add your Google AI Studio key to `gemini_testing_bot/.env`:
+Each agent loads a `.env` file from its own folder. Copy the matching example
+and replace its placeholder values:
 
-```dotenv
-GOOGLE_API_KEY=your_google_api_key
+```bash
+cp gemini_testing_bot/.env.example gemini_testing_bot/.env
+cp azure_testing_bot/.env.example azure_testing_bot/.env
+cp openai_testing_bot/.env.example openai_testing_bot/.env
 ```
 
-Add your Azure OpenAI settings to `azure_testing_bot/.env`:
+Fill in `GOOGLE_API_KEY` with a key from [Google AI Studio](https://aistudio.google.com/apikey).
+For Azure, use the key and endpoint from the same Azure OpenAI resource, and set
+`AZURE_OPENAI_DEPLOYMENT` to the deployment name shown in Azure. Fill in
+`OPENAI_API_KEY` with a key from [OpenAI](https://platform.openai.com/api-keys).
+`OPENAI_MODEL` is optional; the agent defaults to `gpt-6-luna`.
 
-```dotenv
-AZURE_OPENAI_API_KEY=your_azure_key
-AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
-AZURE_OPENAI_API_VERSION=2024-12-01-preview
-AZURE_OPENAI_DEPLOYMENT=your_deployment_name
-```
-
-Get the Azure key and endpoint from the same Azure OpenAI resource. The deployment value must match the deployment name shown in Azure.
-
-Add your OpenAI key to `openai_testing_bot/.env`:
-
-```dotenv
-OPENAI_API_KEY=your_openai_api_key
-OPENAI_MODEL=gpt-6-luna
-```
-
-Keep all `.env` files private. The parent `.gitignore` excludes them from Git.
+Keep the generated `.env` files private. They are excluded from Git; the
+`.env.example` files contain placeholders and are safe to commit.
 
 ## Run an agent
 
