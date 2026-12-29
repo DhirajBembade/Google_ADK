@@ -1,16 +1,16 @@
 # Google ADK
-google-adk>=2.13.0              # Google's agent framework (Gemini built in)
-litellm>=1.106.6                # lets Google ADK use OpenAI and Azure models
-mcp>=2.3.0
+google-adk>=2.17.1              # Google's agent framework (Gemini built in)
+litellm>=1.115.1                # lets Google ADK use OpenAI and Azure models
+mcp>=2.4.1
 
 # OpenAI Agents SDK
-openai-agents>=0.20.0
+openai-agents>=0.30.0
 
 # AWS Strands Agents
-strands-agents>=1.63.0          # uses Amazon Bedrock (installs boto3)
+strands-agents>=1.71.0          # uses Amazon Bedrock (installs boto3)
 
 # Microsoft Agent Framework (Azure)
-agent-framework-core>=1.24.0
-agent-framework-openai>=1.18.0  # OpenAI / Azure OpenAI client
+agent-framework-core>=1.29.0
+agent-framework-openai>=1.19.1  # OpenAI / Azure OpenAI client
 
-python-dotenv>=1.2.4            # reads keys from .env
+python-dotenv>=1.2.5            # reads keys from .env
